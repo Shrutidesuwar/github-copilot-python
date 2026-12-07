@@ -1,60 +1,91 @@
-# Refactor a Sudoku Game written in Python Flask
+# Flask Sudoku
 
-Use this simple Sudoku game as a starting point to practice your skills with GitHub Copilot. The goal is to refactor the code to use modern technologies, while also adding new features and improving the overall user experience.
+A browser-based Sudoku game backed by a small Python Flask application.
 
-## Getting Started
+## Requirements
 
-Follow these instructions to get a copy of the project up and running on your local machine.
-
-### Dependencies
-
-```
-- Modern web browser (Chrome, Firefox, Edge, etc.)
 - Python 3
+- A modern web browser
+
+## Install and run
+
+From the repository root, use PowerShell on Windows:
+
+```powershell
+Set-Location .\starter
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe app.py
 ```
 
-### Installation
-
-1. Fork this repository to your GitHub account. (You can use the "Fork" button on the top right corner of the repository page.)
-
-2. Clone your forked repository to your local machine.
-
-3. Open a terminal window and navigate to the "github-copilot-python/starter" directory.
-
-4. Create a Python virtual environment and activate it (optional but highly recommended).
+On macOS or Linux:
 
 ```bash
+cd starter
 python3 -m venv .venv
 source .venv/bin/activate
-```
-
-5. Install required Python packages.
-
-```bash
-pip install -r requirements.txt
-```
-
-6. Run the Flask app.
-
-```bash
+python -m pip install -r requirements-dev.txt
 python app.py
 ```
 
-7. Open http://127.0.0.1:5000 in your browser.
+Then open http://127.0.0.1:5000 in your browser. The development requirements
+include Flask and pytest. To install only the runtime dependency, use
+`requirements.txt` instead.
 
-## Project Instructions
+## Play
 
-Use GitHub Copilot to refactor the code for this game to add more advanced features. The goal is to create a more modern and maintainable codebase and add additional functionality to the final product. You can use any combination of code completion and chat features, like Ask, Edit, or Agent modes.
+- Choose Easy, Medium, or Hard; a new puzzle starts when the selection changes.
+- Enter digits 1-9. Duplicate entries in a row, column, or box are highlighted.
+- Use **Hint** to reveal one cell or **Check Puzzle** to see empty and incorrect
+  cells.
+- The timer starts with a new puzzle and stops when the puzzle is solved.
+- Solving a puzzle offers the option to save a score with your name, time, hints
+  used, and difficulty. The leaderboard keeps the best ten scores in this
+  browser.
+- Use the **Dark mode** button to switch themes. The theme and leaderboard are
+  saved separately in this browser's local storage.
+- Use the arrow keys to move between board cells. Given and hinted cells are
+  read-only but remain keyboard-focusable.
 
-- Errors should be handled gracefully with appropriate messages to the user.
-- Implement a Sudoku board generator that creates a valid Sudoku puzzle with a unique solution.
-- Add a timer to track how long it takes to solve the puzzle.
-- Implement a solution checker that verifies if the user's solution is correct using event delegation.
-- Add a difficulty selector to allow users to choose between easy, medium, and hard puzzles.
-- Add a hint feature that provides clues for the user that are noted with unique colors.
-- Add a check puzzle button that checks the current state of the board against the solution.
-- User should get immediate feedback on their input, such as highlighting invalid entries.
-- Top 10 scores should be saved in local storage and displayed on the page with the user's name, time taken, hints used, and difficulty level.
-- The game should be responsive and work well on both desktop and mobile devices.
-- UI colors should be visually appealing and accessible.
-- Completed and correct puzzles should display a congratulatory message with the time taken and hints used and ask for the user's name for Top 10 times.
+The board is responsive and uses distinct styles for alternating 3x3 boxes,
+given values, hints, conflicts, incorrect values, and keyboard focus.
+
+## Tests
+
+The test module uses `unittest.TestCase`; pytest can collect and run those tests.
+From the repository root in PowerShell:
+
+```powershell
+Set-Location .\starter
+.\.venv\Scripts\python.exe -m pytest -v
+```
+
+If the virtual environment is activated, run `python -m pytest -v` from
+`starter/`.
+
+The automated tests cover Sudoku board validation, generated puzzle uniqueness
+and clue preservation, solution counts, and Flask route success/error behavior.
+They do not automate visual layout or browser keyboard interactions, so check
+those manually at desktop and mobile widths.
+
+## Project layout
+
+- `starter/app.py` — Flask routes, request validation, and server-side game state.
+- `starter/sudoku_logic.py` — Sudoku board validation and puzzle generation.
+- `starter/templates/index.html` — Page structure and game controls.
+- `starter/static/main.js` — Board interaction, API requests, timer, theme, and
+  leaderboard behavior.
+- `starter/static/styles.css` — Board, themes, colors, and responsive layout.
+- `starter/test_sudoku.py` — Logic and Flask route tests.
+- `starter/requirements.txt` — Runtime dependencies.
+- `starter/requirements-dev.txt` — Runtime dependencies plus pytest.
+
+## Game and browser storage
+
+The puzzle and solution are kept in the Flask process, not in the browser
+session cookie. A game expires after one hour. Restarting the Flask process
+clears active games; a multi-worker deployment would need shared server-side
+storage.
+
+Leaderboard scores and the theme preference are stored locally in the current
+browser. They are not shared across browsers or devices.

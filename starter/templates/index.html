@@ -1,18 +1,66 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sudoku Game</title>
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-  <h1>Sudoku Game</h1>
-  <div id="sudoku-board"></div>
-  <div class="controls">
-    <button id="new-game">New Game</button>
-    <button id="check-solution">Check Solution</button>
-    <span id="message"></span>
-  </div>
+  <main class="game-shell">
+    <header class="game-header">
+      <div>
+        <p class="eyebrow">Daily brain workout</p>
+        <h1>Sudoku</h1>
+      </div>
+      <div class="timer" aria-label="Elapsed time">
+        <span class="timer-label">Time</span>
+        <strong id="timer">00:00</strong>
+      </div>
+    </header>
+
+    <section class="game-layout">
+      <div class="board-panel">
+        <p id="board-help" class="board-help">Enter digits 1-9. Use the arrow keys to move between cells.</p>
+        <div id="sudoku-board" role="grid" aria-label="Sudoku board" aria-describedby="board-help" aria-rowcount="9" aria-colcount="9"></div>
+      </div>
+
+      <aside class="sidebar">
+        <label for="difficulty">Difficulty</label>
+        <select id="difficulty">
+          <option value="easy">Easy</option>
+          <option value="medium">Medium</option>
+          <option value="hard">Hard</option>
+        </select>
+
+        <div class="controls">
+          <button id="new-game" type="button" class="primary">New Game</button>
+          <button id="hint" type="button" class="secondary">Hint</button>
+          <button id="check-solution" type="button" class="secondary">Check Puzzle</button>
+          <button id="theme-toggle" type="button" class="secondary" aria-pressed="false">Dark mode: off</button>
+        </div>
+        <p id="message" role="status" aria-live="polite"></p>
+      </aside>
+    </section>
+
+    <section class="scores-panel" aria-labelledby="scores-heading">
+      <h2 id="scores-heading">Top 10 Scores</h2>
+      <div class="score-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Name</th>
+              <th scope="col">Time</th>
+              <th scope="col">Hints</th>
+              <th scope="col">Difficulty</th>
+            </tr>
+          </thead>
+          <tbody id="scores"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
   <script src="/static/main.js"></script>
 </body>
 </html>

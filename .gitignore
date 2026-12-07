@@ -1,6 +1,18 @@
-# Ignore system files
+
+# System files
 .DS_Store
 Thumbs.db
 
-# Ignore Python virtual environment
+# Python virtual environments
 .venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Pytest cache
+.pytest_cache/
+
+# Environment variables
+.env
